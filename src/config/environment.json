@@ -1,0 +1,7 @@
+{
+  "environments": {
+    "staging": {
+      "baseURL": "https://stg360.qfba.edu.qa/"
+    }
+  }
+}
