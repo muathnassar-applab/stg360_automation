@@ -7,14 +7,8 @@
       }
     },
     "invalidCredentials": {
-      "wrongEmail": {
-        "email": "123456",
-        "password": "Test@123"
-      },
-      "wrongPassword": {
-        "email": "superadmin@applab.qa",
-        "password": "wrongpassword"
-      }
+      "email": "superadmin123@applab.qa",
+      "password": "wrongpassword"
     },
     "emptyCredentials": {
       "bothEmpty": {
@@ -33,14 +27,17 @@
   },
   "expectedMessages": {
     "errors": {
-        "dialogError": "Sorry, looks like there are some errors detected, please try again.",
+      "dialogError": "Sorry, looks like there are some errors detected, please try again.",
       "emailRequired": "Email address is required",
       "passwordRequired": "The password is required",
-      "invalidCredentials": "These credentials do not match our records"
+      "invalidCredentials": "These credentials do not match our records."
     }
   },
-  "expectedTitles": {
+  "successLoginNextPage": {
     "dashboard": "Laravel | Dashboard",
-    "dashboardUrl": "admin/dashboard"
-  }
+    "dashboardUrl": "admin/dashboard",
+    "header": "Dashboard"
+  },
+
+  "url": "admin/login"
 }
