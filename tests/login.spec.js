@@ -11,10 +11,21 @@ test('Login with empty > invalid > valid', async ({ page }) => {
   await loginPage.open();
   await loginPage.waitForPageLoad();
 
-  await loginPage.clearLoginForm();
 
+  // Verify page input are visible
+  expect(await loginPage.emailInput.isVisible()).toBeTruthy();
+  expect(await loginPage.passwordInput.isVisible()).toBeTruthy();
+  expect(await loginPage.loginButton.isVisible()).toBeTruthy();
+
+  // check field enabled
+  expect(await loginPage.emailInput.isEnabled()).toBeTruthy();
+  expect(await loginPage.passwordInput.isEnabled()).toBeTruthy();
+  expect(await loginPage.loginButton.isEnabled()).toBeTruthy();
+
+  // Test cases
+  await loginPage.clearLoginForm();
   // Empty credentials
-  await loginPage.login('', '');
+  await loginPage.login(loginTestData.login.emptyCredentials.bothEmpty.email, loginTestData.login.emptyCredentials.bothEmpty.password);
   const emailWarning = await loginPage.getEmailWarning();
   const passwordWarning = await loginPage.getPasswordWarning();
   expect(emailWarning.trim()).toBe(loginTestData.expectedMessages.errors.emailRequired);
@@ -23,9 +34,11 @@ test('Login with empty > invalid > valid', async ({ page }) => {
   expect(loginPage.loginErrorDialog).toBeVisible();
   const loginErrorMsg1 = await loginPage.getLoginErrorDialogMessage();
   expect(loginErrorMsg1.trim()).toBe(loginTestData.expectedMessages.errors.dialogError);
+
   // close dialog
   await loginPage.confirmLoginErrorDialog();
   
+  await page.waitForTimeout(3000);
 
   // Invalid credentials - wrong credentials
   await loginPage.clearLoginForm();
@@ -33,6 +46,7 @@ test('Login with empty > invalid > valid', async ({ page }) => {
   const loginErrorMsg2 = await loginPage.alertMessages.first().textContent();
   expect(loginErrorMsg2.trim()).toBe(loginTestData.expectedMessages.errors.invalidCredentials);
 
+   await page.waitForTimeout(3000);
   // Valid login
   await loginPage.clearLoginForm();
   await loginPage.login(loginTestData.login.validCredentials.staging.email, loginTestData.login.validCredentials.staging.password);
@@ -42,5 +56,5 @@ test('Login with empty > invalid > valid', async ({ page }) => {
   expect(page.url()).toBe(dashboardUrl);
   expect(await page.locator("//h1[@class='text-dark fw-bolder my-0 fs-2']").textContent()).toBe(loginTestData.successLoginNextPage.header);
   expect(await loginPage.getPageTitle()).toBe(loginTestData.successLoginNextPage.dashboard);
-
+ await page.waitForTimeout(3000);
 });

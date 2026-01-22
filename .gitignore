@@ -6,3 +6,8 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+
+# Snapshots from visual tests
+/tests/visual/login.spec.js-snapshots/
+
